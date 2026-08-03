@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { OffreService } from '../../services/offre';
-import { Offre } from '../../Models/Offre';
+import { Offre } from '../../models/offre.model';
 
 @Component({
   selector: 'app-offres-page',
