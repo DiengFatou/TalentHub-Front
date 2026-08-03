@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-
+import { environment } from '../../environments/environment.prod';
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
   // L'adresse de votre API Django (adaptez si besoin)
-  private apiUrl = 'http://127.0.0.1:8000/api/';
+private apiUrl = environment.apiUrl + '/';
 
   constructor(private http: HttpClient) {}
 

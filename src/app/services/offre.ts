@@ -1,14 +1,15 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Offre } from '../Models/Offre';
+import { Offre } from '../models/Offre';
+import { environment } from '../../environments/environment.prod';
 
 @Injectable({
   providedIn: 'root'
 })
 export class OffreService {
-  private apiUrl = 'http://127.0.0.1:8000/api/offres/offres/';
-
+  private apiUrl = environment.apiUrl + 'offres/offres/';
+  
   constructor(private http: HttpClient) { }
 
   getOffres(): Observable<Offre[]> {

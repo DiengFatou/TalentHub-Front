@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment.prod';
 
 export interface Candidature {
   id?: number;
@@ -13,7 +14,8 @@ export interface Candidature {
   providedIn: 'root'
 })
 export class CandidatureService {
-private apiUrl = 'http://127.0.0.1:8000/api/candidatures/candidatures/';
+  private apiUrl = environment.apiUrl + 'candidatures/candidatures/';
+
   constructor(private http: HttpClient) { }
 
   // Le paramètre est de type FormData pour gérer l'upload de fichier

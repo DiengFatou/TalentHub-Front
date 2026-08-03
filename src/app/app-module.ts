@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
-import { FormsModule } from '@angular/forms'; 
+import { FormsModule } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
 
 // Material Modules
@@ -35,7 +35,7 @@ import { AProposPageComponent } from './components/a-propos-page/a-propos-page';
 import { SuccessModalComponent } from './success-modal/success-modal';
 import { DetailOffreComponent } from './components/detail-offre/detail-offre';
 import { RegisterComponent } from './components/register/register';
-
+import { SuccessInscriptionModalComponent } from './components/success-inscription-modal/success-inscription-modal';
 // Interceptors
 import { AuthInterceptor } from './auth/auth-interceptor';
 
@@ -55,15 +55,16 @@ import { AuthInterceptor } from './auth/auth-interceptor';
     SuccessModalComponent,
     DetailOffreComponent,
     RegisterComponent,
+    SuccessInscriptionModalComponent,
   ],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
     HttpClientModule,
-    FormsModule,           
-    ReactiveFormsModule,  
+    FormsModule,
+    ReactiveFormsModule,
     AppRoutingModule,
-    
+
     // Material Modules
     MatDialogModule,
     MatButtonModule,
@@ -74,11 +75,9 @@ import { AuthInterceptor } from './auth/auth-interceptor';
     MatSelectModule,
     MatCheckboxModule,
     MatSnackBarModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
   ],
-  providers: [
-    { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }
-  ],
+  providers: [{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }],
   bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}
