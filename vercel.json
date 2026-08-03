@@ -1,6 +1,6 @@
 {
   "buildCommand": "npm run build",
-  "outputDirectory": "dist/talent-hub-front",
+  "outputDirectory": "dist/TalentHub-Front",
   "installCommand": "npm install",
   "framework": "angular"
 }
