@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { OffreService } from '../../services/offre';
-import { Offre } from '../../models/Offre';
+import { Offre } from '../../Models/Offre';
 @Component({
   selector: 'app-home',
   standalone: false,

@@ -1,4 +1,4 @@
-import { RegisterData } from './../models/register';
+import { RegisterData } from '../Models/register';
 import { environment } from '../../environments/environment.prod';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Offre } from '../models/Offre';
+import { Offre } from '../Models/Offre';
 import { environment } from '../../environments/environment.prod';
 
 @Injectable({
