@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* APPLIQUER LA POLICE À TOUT LE SITE */
+* {
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif; 
+}
+
+/* --- HERO SECTION --- */
+.hero {
+  background: linear-gradient(
+    to right, 
+    rgba(13, 29, 51, 0.92) 0%, 
+    rgba(8, 18, 31, 0.4) 55%, 
+    rgba(5, 36, 79, 0) 75%
+  ), 
+  url('../../assets/hero-bg.png') no-repeat center center;
+  background-size: cover;
+  min-height: 550px;
+  display: flex;
+  align-items: center;
+  color: white;
+}
+
+.hero-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+
+.hero-text {
+  max-width: 550px;
+  margin-right: auto;  
+  margin-left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; 
+  text-align: center;  
+  font-family: 'Inter', sans-serif;
+     
+}
+
+.hero-text h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  line-height: 1.2;
+  text-shadow: 0 2px 10px rgba(31, 29, 29, 0.3);
+  /* font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; */
+  font-family: 'Inter', sans-serif;
+
+  
+}
+
+.hero-text p {
+  font-size: 1.5rem;
+  line-height: 1.5;
+  opacity: 0.95;
+  margin-bottom: 2rem;
+  font-family: 'Inter', sans-serif;
+
+}
+
+.btn-hero {
+  background: #2ecc71;
+  color: white;
+  border: none;
+  padding: 0.8rem 2.5rem; 
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  align-self: center;
+}
+
+.btn-hero:hover {
+  background: #27ae60;
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* --- STATS --- */
+/* .stats {
+  padding: 3rem 0;
+  background: white;
+} */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.stat-item {
+  padding: 0 2rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.stat-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  height: 70%;
+  width: 1px;
+  border-right: 2px dashed #1B365D;
+  opacity: 0.6;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1B365D;
+}
+
+.stat-label {
+  font-size: 1.1rem;
+  color: #333;
+  font-weight: 500;
+}
+
+/* --- FEATURES --- */
+.features {
+  background: #f9f9f9;
+  padding: 5rem 0;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 3rem;
+  color: #1B365D;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.feature-card {
+  background: white;
+  padding: 2.5rem 2rem;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+  transition: all 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.1);
+}
+
+.feature-icon {
+  margin-bottom: 1.2rem;
+  display: inline-block;
+}
+
+.feature-card h3 {
+  color: #1B365D;
+  margin-bottom: 0.8rem;
+}
+
+.feature-card p {
+  color: #555;
+  line-height: 1.6;
+}
+
+  /* --- SECTION OFFRES --- */
+.offres-section { padding: 3rem 0 5rem 0; background: #bc6060; }
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 3rem;
+  color: #1B365D;
+}
+
+.offres-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.offre-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+  transition: all 0.3s;
+}
+.offre-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+.offre-card h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #1B365D;
+  margin-bottom: 0.5rem;
+}
+.offre-card .company {
+  font-size: 1rem;
+  color: #333;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.offre-card .details {
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+.btn-offre {
+  background: #E6F7ED;
+  color: #2EBD6B;
+  border: none;
+  padding: 0.5rem 1.8rem;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-offre:hover {
+  background: #2EBD6B;
+  color: white;
+}
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .hero { min-height: 400px; padding: 3rem 1rem; }
+  .hero-text h1 { font-size: 2rem; }
+  .hero-text p { font-size: 1rem; }
+  .btn-hero { padding: 0.7rem 2rem; }
+  .stats-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .stat-item:not(:last-child)::after { display: none; }
+  .features-grid, .offers-grid { grid-template-columns: 1fr; }
+}
