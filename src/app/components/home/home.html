@@ -1,81 +1,367 @@
-<section class="hero">
-  <div class="container hero-container">
-    <div class="hero-text">
-      <h1>Propulsez votre carrière,<br>Boostez votre entreprise</h1>
-      <p>La plateforme unique qui connecte les meilleurs talents, freelances et entreprises dans un écosystème fluide et éclairé.</p>
-      <button class="btn-hero">Inscrivez-vous Maintenant</button>
-    </div>
-  </div>
-</section>
+<!-- =====================================================
+     PAGE D'ACCUEIL TALENTHUB
+===================================================== -->
 
-<section class="stats">
-  <div class="container stats-grid">
-    <div class="stat-item">
-      <div class="stat-number">+500</div>
-      <div class="stat-label">Offres actives</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">+1200</div>
-      <div class="stat-label">Talents certifiés</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">+300</div>
-      <div class="stat-label">Entreprises partenaires</div>
-    </div>
-  </div>
-</section>
+<div class="home-page">
 
-<section class="features">
-  <div class="container">
-    <h2 class="section-title">Pourquoi choisir TalentHub ?</h2>
-    <div class="features-grid">
-      <!-- Carte Sécurité -->
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1B365D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            <polyline points="9 12 11 14 15 10"></polyline>
-          </svg>
-        </div>
-        <h3>Sécurité & Confiance</h3>
-        <p>Des profils authentifiés et des données sécurisées pour garantir des échanges professionnels fiables et transparents.</p>
+  <!-- ===================================================
+       HERO
+  ==================================================== -->
+
+  <section class="hero">
+
+    <!-- Image de fond -->
+    <img
+      src="assets/hero-bg.png"
+      alt=""
+      class="hero-background"
+    >
+
+    <!-- Overlay -->
+    <div class="hero-overlay"></div>
+
+    <!-- Contenu -->
+    <div class="hero-container">
+
+      <div class="hero-text">
+
+        <h1>
+          Propulsez votre carrière,<br>
+          Boostez votre entreprise
+        </h1>
+
+        <p>
+          La plateforme qui connecte les talents,
+          freelances et entreprises pour créer
+          de nouvelles opportunités professionnelles.
+        </p>
+
+        <button
+          type="button"
+          class="btn-hero"
+          routerLink="/register"
+        >
+          Inscrivez-vous maintenant
+        </button>
+
       </div>
 
-      <!-- Carte Rapidité -->
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1B365D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="13 2 3 14 12 14 11 22 21 10 12 10"></polyline>
-          </svg>
-        </div>
-        <h3>Rapidité</h3>
-        <p>Une mise en relation rapide et efficace pour connecter les talents et les recruteurs sans délai.</p>
-      </div>
-
-      <!-- Carte Impact Local -->
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1B365D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="2" y1="12" x2="22" y2="12"></line>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-          </svg>
-        </div>
-        <h3>Impact Local</h3>
-        <p>Contribuez au développement de l'écosystème professionnel local.</p>
-      </div>
     </div>
-  </div>
-</section>
 
-<section class="offers">
-  <div class="offres-grid">
-      <div class="offre-card" *ngFor="let offre of filteredOffres">
-  <h3>{{ offre.titre }}</h3>
-  <p class="company">{{ offre.entreprise?.nom || 'Entreprise inconnue' }}</p>
-  <p class="details">{{ offre.typeOffre }} • {{ offre.dateLimite | date:'dd/MM/yyyy' }}</p>
-  <button class="btn-offre" [routerLink]="['/offres', offre.id]">Voir l'offre</button>
+  </section>
+
+
+  <!-- ===================================================
+       STATISTIQUES
+  ==================================================== -->
+
+  <section class="stats">
+
+    <div class="stats-grid">
+
+      <!-- TALENTS -->
+
+      <div class="stat-item">
+
+        <span class="stat-number">
+          +{{ nombreTalents }}
+        </span>
+
+        <span class="stat-label">
+          Talents inscrits
+        </span>
+
+      </div>
+
+
+      <!-- ENTREPRISES -->
+
+      <div class="stat-item">
+
+        <span class="stat-number">
+          +{{ nombreEntreprises }}
+        </span>
+
+        <span class="stat-label">
+          Entreprises
+        </span>
+
+      </div>
+
+
+      <!-- OFFRES -->
+
+      <div class="stat-item">
+
+        <span class="stat-number">
+          +{{ nombreOffres }}
+        </span>
+
+        <span class="stat-label">
+          Offres disponibles
+        </span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================
+       POURQUOI TALENTHUB
+  ==================================================== -->
+
+  <section class="features">
+
+    <div class="features-container">
+
+      <h2 class="section-title">
+        Pourquoi choisir TalentHub ?
+      </h2>
+
+
+      <div class="features-grid">
+
+
+        <!-- RAPIDITÉ -->
+
+        <div class="feature-card">
+
+          <div class="feature-icon">
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="48"
+              height="48"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#1B365D"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+
+              <polyline
+                points="13 2 3 14 12 14 11 22 21 10 12 10"
+              ></polyline>
+
+            </svg>
+
+          </div>
+
+          <h3>
+            Rapidité
+          </h3>
+
+          <p>
+            Trouvez rapidement des opportunités et
+            connectez-vous facilement avec les bons profils.
+          </p>
+
+        </div>
+
+
+        <!-- IMPACT LOCAL -->
+
+        <div class="feature-card">
+
+          <div class="feature-icon">
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="48"
+              height="48"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#1B365D"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+
+              <circle
+                cx="12"
+                cy="12"
+                r="10"
+              ></circle>
+
+              <line
+                x1="2"
+                y1="12"
+                x2="22"
+                y2="12"
+              ></line>
+
+              <path
+                d="M12 2a15.3 15.3 0 0 1 4 10
+                   15.3 15.3 0 0 1-4 10
+                   15.3 15.3 0 0 1-4-10
+                   15.3 15.3 0 0 1 4-10z"
+              ></path>
+
+            </svg>
+
+          </div>
+
+          <h3>
+            Impact local
+          </h3>
+
+          <p>
+            Participez au développement de l'écosystème
+            professionnel et valorisez les talents locaux.
+          </p>
+
+        </div>
+
+
+        <!-- CONFIANCE -->
+
+        <div class="feature-card">
+
+          <div class="feature-icon">
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="48"
+              height="48"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#1B365D"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+
+              <path
+                d="M20 21v-2a4 4 0 0 0-4-4H8
+                   a4 4 0 0 0-4 4v2"
+              ></path>
+
+              <circle
+                cx="12"
+                cy="7"
+                r="4"
+              ></circle>
+
+            </svg>
+
+          </div>
+
+          <h3>
+            Confiance
+          </h3>
+
+          <p>
+            Un environnement professionnel pensé pour
+            favoriser des collaborations fiables et durables.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================
+       OFFRES DISPONIBLES
+  ==================================================== -->
+
+  <section class="offres-section">
+
+    <div class="offres-container">
+
+      <h2 class="section-title">
+        Dernières offres
+      </h2>
+
+
+      <!-- Chargement -->
+
+      <div
+        class="loading-message"
+        *ngIf="isLoading"
+      >
+        Chargement des offres...
+      </div>
+
+
+      <!-- Erreur -->
+
+      <div
+        class="error-message"
+        *ngIf="errorMessage"
+      >
+        {{ errorMessage }}
+      </div>
+
+
+      <!-- Aucune offre -->
+
+      <div
+        class="empty-message"
+        *ngIf="
+          !isLoading &&
+          !errorMessage &&
+          filteredOffres.length === 0
+        "
+      >
+        Aucune offre disponible pour le moment.
+      </div>
+
+
+      <!-- Offres -->
+
+      <div
+        class="offres-grid"
+        *ngIf="
+          !isLoading &&
+          filteredOffres.length > 0
+        "
+      >
+
+        <div
+          class="offre-card"
+          *ngFor="let offre of filteredOffres">
+
+          <div class="offre-top">
+            <span class="badge">
+              {{ offre.typeOffre }}
+            </span>
+            <span class="date">
+              {{ offre.datePublication | date:'dd/MM/yyyy' }}
+            </span>
+          </div>
+
+          <h3>
+            {{ offre.titre }}
+          </h3>
+
+          <p class="company">
+            {{ offre.entrepriseDetail?.nom || 'Entreprise' }}
+          </p>
+
+          <p class="details">
+            {{ offre.typeOffre }}
+          </p>
+
+          <button
+            type="button"
+            class="btn-offre"
+          >
+            Voir l'offre
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
 </div>
-    </div>
-
-</section>

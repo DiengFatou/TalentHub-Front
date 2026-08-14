@@ -1,0 +1,287 @@
+<div class="candidate-layout">
+
+  <!-- Sidebar -->
+  <!-- ==========================================================
+       SIDEBAR
+  =========================================================== -->
+
+  <aside class="dashboard-sidebar">
+
+    <!-- LOGO -->
+
+    <div class="sidebar-logo">
+
+      <span class="logo-blue">
+        Talent
+      </span>
+
+      <span class="logo-green">
+        Hub
+      </span>
+
+    </div>
+
+
+    <!-- PROFIL RAPIDE -->
+
+    <div
+      class="sidebar-profile"
+      *ngIf="dashboard as d"
+    >
+
+      <div class="sidebar-avatar">
+
+        <img
+          *ngIf="d.profil.photoProfil"
+          [src]="d.profil.photoProfil"
+          alt="Photo de profil"
+        />
+
+        <span *ngIf="!d.profil.photoProfil">
+          {{
+            (
+              d.utilisateur.prenom ||
+              d.utilisateur.username
+            ).charAt(0).toUpperCase()
+          }}
+        </span>
+
+      </div>
+
+
+      <div class="sidebar-user">
+
+        <strong>
+          {{ d.utilisateur.nom_complet }}
+        </strong>
+
+        <span>
+          Candidat
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="sidebar-nav">
+
+      <span class="nav-title">
+        PRINCIPAL
+      </span>
+
+
+      <!-- DASHBOARD -->
+
+      <a
+        routerLink="/candidat/dashboard"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-item"
+      >
+
+        <span class="nav-icon">
+          🏠
+        </span>
+
+        <span>
+          Tableau de bord
+        </span>
+
+      </a>
+
+
+      <!-- CANDIDATURES -->
+
+      <a
+        routerLink="/candidat/candidatures"
+        routerLinkActive="active"
+        class="nav-item"
+      >
+
+        <span class="nav-icon">
+          📄
+        </span>
+
+        <span>
+          Mes candidatures
+        </span>
+
+        <span
+          class="nav-badge"
+          *ngIf="
+            dashboard &&
+            dashboard.statistiques.total_candidatures > 0
+          "
+        >
+
+          {{
+            dashboard.statistiques.total_candidatures
+          }}
+
+        </span>
+
+      </a>
+
+
+      <!-- ENTRETIENS -->
+
+      <a
+        routerLink="/candidat/entretiens"
+        routerLinkActive="active"
+        class="nav-item"
+      >
+
+        <span class="nav-icon">
+          📅
+        </span>
+
+        <span>
+          Mes entretiens
+        </span>
+
+      </a>
+
+
+      <!-- OFFRES -->
+
+      <a
+        routerLink="/offres"
+        class="nav-item"
+      >
+
+        <span class="nav-icon">
+          🔎
+        </span>
+
+        <span>
+          Rechercher une offre
+        </span>
+
+      </a>
+
+
+      <span class="nav-title second-title">
+        COMMUNICATION
+      </span>
+
+
+      <!-- MESSAGES -->
+
+      <a
+        routerLink="/candidat/messages"
+        routerLinkActive="active"
+        class="nav-item"
+      >
+
+        <span class="nav-icon">
+          💬
+        </span>
+
+        <span>
+          Messages
+        </span>
+
+      </a>
+
+
+      <!-- NOTIFICATIONS -->
+
+      <a
+        routerLink="/candidat/notifications"
+        routerLinkActive="active"
+        class="nav-item"
+      >
+
+        <span class="nav-icon">
+          🔔
+        </span>
+
+        <span>
+          Notifications
+        </span>
+
+      </a>
+
+
+      <span class="nav-title second-title">
+        MON COMPTE
+      </span>
+
+
+      <!-- PROFIL -->
+
+      <a
+        routerLink="/profil"
+        routerLinkActive="active"
+        class="nav-item"
+      >
+
+        <span class="nav-icon">
+          👤
+        </span>
+
+        <span>
+          Mon profil
+        </span>
+
+      </a>
+
+
+      <!-- PARAMÈTRES -->
+
+      <a
+        routerLink="/candidat/parametres"
+        routerLinkActive="active"
+        class="nav-item"
+      >
+
+        <span class="nav-icon">
+          ⚙️
+        </span>
+
+        <span>
+          Paramètres
+        </span>
+
+      </a>
+
+    </nav>
+
+
+    <!-- BAS SIDEBAR -->
+
+    <div class="sidebar-bottom">
+
+      <button
+        type="button"
+        class="logout-button"
+        (click)="logout()"
+      >
+
+        <span class="nav-icon">
+          🚪
+        </span>
+
+        <span>
+          Déconnexion
+        </span>
+
+      </button>
+
+    </div>
+
+  </aside>
+
+
+  <!-- Contenu -->
+
+  <main class="content">
+
+    <router-outlet></router-outlet>
+
+  </main>
+
+</div>

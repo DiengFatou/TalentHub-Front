@@ -1,79 +1,352 @@
-<div class="login-page">
-  <div class="login-container">
+<!-- ========================================= -->
+<!-- PAGE DE CONNEXION -->
+<!-- ========================================= -->
+
+<div class="login-container">
+
+  <!-- ======================================= -->
+  <!-- COLONNE GAUCHE : IMAGE -->
+  <!-- ======================================= -->
+
+  <div class="login-image">
+  <img
+    src="assets/connexion.png"
+    alt="Équipe au travail"
+  >
+</div>
+
+
+  <!-- ======================================= -->
+  <!-- COLONNE DROITE : FORMULAIRE -->
+  <!-- ======================================= -->
+
+  <div class="login-form">
+
+    <!-- LOGO -->
+
+    <div class="login-logo">
+
+      <span class="logo-blue">
+        Talent
+      </span>
+
+      <span class="logo-green">
+        Hub
+      </span>
+
+    </div>
+
+
+    <!-- TITRE -->
+
+    <h2 class="form-title">
+      Connexion
+    </h2>
+
+    <p class="form-subtitle">
+      Entrez votre email et mot de passe
+      pour accéder à votre compte
+    </p>
+
+
+    <!-- ===================================== -->
+    <!-- MESSAGE DE SUCCÈS -->
+    <!-- ===================================== -->
+
+    <div
+      class="alert alert-success"
+      *ngIf="successMessage"
+    >
+
+      <span class="alert-icon">
+        ✓
+      </span>
+
+      <span>
+        {{ successMessage }}
+      </span>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- MESSAGE D'ERREUR -->
+    <!-- ===================================== -->
+
+    <div
+      class="alert alert-error"
+      *ngIf="errorMessage"
+    >
+
+      <span class="alert-icon">
+        !
+      </span>
+
+      <span>
+        {{ errorMessage }}
+      </span>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- FORMULAIRE -->
+    <!-- ===================================== -->
+
+    <form (ngSubmit)="onSubmit(loginForm)" #loginForm="ngForm" novalidate>
     
-    <!-- Colonne Gauche : Image -->
-    <div class="login-image">
-      <!-- Remplacez par votre image réelle dans assets -->
-      <img src="assets/login-team.jpg" alt="Équipe au travail">
-    </div>
 
-    <!-- Colonne Droite : Formulaire -->
-    <div class="login-form">
-      
-      <!-- Logo en haut (Optionnel) -->
-      <div class="login-logo">
-        <span class="logo-blue">Talent</span><span class="logo-green">Hub</span>
+
+      <!-- EMAIL -->
+
+      <div class="form-group">
+
+        <label for="username">
+          Nom d'utilisateur
+        </label>
+
+        <input
+          type="text"
+          id="username"
+          class="form-control"
+          placeholder="Entrez votre nom d'utilisateur"
+          [(ngModel)]="credentials.username"
+          name="username"
+          required
+          username
+          #usernameInput="ngModel"
+        >
+
+
+        <!-- Erreur username -->
+
+        <div
+          class="field-error"
+          *ngIf="
+            usernameInput.invalid &&
+            usernameInput.touched
+          "
+        >
+
+          <span *ngIf="usernameInput.errors?.['required']">
+            Le nom d'utilisateur est obligatoire.
+          </span>
+
+        </div>
+
       </div>
 
-      <h2 class="form-title">Connexion</h2>
-      <p class="form-subtitle">Entrez votre email et mot de passe pour accéder à votre compte</p>
 
-      <!-- Formulaire -->
-      <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
-        
-        <div class="form-group">
-          <label for="email">Email:</label>
-          <input type="email" id="email" class="form-control" 
-                 placeholder="Entrez votre email" 
-                 [(ngModel)]="credentials.email" name="email" required>
+      <!-- MOT DE PASSE -->
+
+      <div class="form-group">
+
+        <label for="password">
+          Mot de passe
+        </label>
+
+
+        <div class="password-wrapper">
+
+          <input
+            [type]="
+              showPassword
+                ? 'text'
+                : 'password'
+            "
+            id="password"
+            class="form-control"
+            placeholder="Entrez votre mot de passe"
+            [(ngModel)]="credentials.password"
+            name="password"
+            required
+            minlength="6"
+            #passwordInput="ngModel"
+          >
+
+
+          <!-- Afficher / masquer -->
+
+          <button
+            type="button"
+            class="toggle-password"
+            (click)="
+              showPassword =
+                !showPassword
+            "
+            aria-label="Afficher ou masquer le mot de passe"
+          >
+
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#888"
+              stroke-width="2"
+            >
+
+              <path
+                d="M1 12s4-8 11-8
+                   11 8 11 8-4 8-11 8
+                   -11-8-11-8z"
+              ></path>
+
+              <circle
+                cx="12"
+                cy="12"
+                r="3"
+              ></circle>
+
+            </svg>
+
+          </button>
+
         </div>
 
-        <div class="form-group">
-          <label for="password">Mot de passe:</label>
-          <div class="password-wrapper">
-            <input [type]="showPassword ? 'text' : 'password'" id="password" class="form-control" 
-                   placeholder="Entrez votre mot de passe" 
-                   [(ngModel)]="credentials.password" name="password" required>
-            <button type="button" class="toggle-password" (click)="showPassword = !showPassword">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-            </button>
-          </div>
+
+        <!-- Erreur mot de passe -->
+
+        <div
+          class="field-error"
+          *ngIf="
+            passwordInput.invalid &&
+            passwordInput.touched
+          "
+        >
+
+          <span
+            *ngIf="
+              passwordInput.errors?.['required']
+            "
+          >
+            Le mot de passe est obligatoire.
+          </span>
+
+          <span
+            *ngIf="
+              passwordInput.errors?.['minlength']
+            "
+          >
+            Le mot de passe doit contenir
+            au moins 6 caractères.
+          </span>
+
         </div>
 
-        <!-- Options (Se souvenir de moi / Mot de passe oublié) -->
-        <div class="form-options">
-          <label class="remember-me">
-            <input type="checkbox" [(ngModel)]="rememberMe" name="rememberMe">
-            <span>Se ouvrir de moi</span>
-          </label>
-          <a href="#" class="forgot-password">Mot de passe oublié</a>
-        </div>
-
-        <!-- Bouton principal -->
-        <button type="submit" class="btn-submit" [disabled]="!loginForm.valid">Se connecter</button>
-
-      </form>
-
-      <!-- Boutons sociaux -->
-      <div class="social-login">
-        <button class="btn-social">
-          Se connecter avec Google
-          <span class="google-icon">G</span>
-        </button>
-        <button class="btn-social">
-          Se connecter avec LinkedIn
-          <span class="linkedin-icon">in</span>
-        </button>
       </div>
 
-      <!-- Lien vers l'inscription -->
-      <p class="signup-link">
-        Pas encore de compte ? <a routerLink="/register" class="signup-link-green">S'inscrire</a>
-      </p>
+
+      <!-- =================================== -->
+      <!-- OPTIONS -->
+      <!-- =================================== -->
+
+      <div class="form-options">
+
+        <label class="remember-me">
+
+          <input
+            type="checkbox"
+            [(ngModel)]="rememberMe"
+            name="rememberMe"
+          >
+
+          <span>
+            Se souvenir de moi
+          </span>
+
+        </label>
+
+
+        <a
+          routerLink="/forgot-password"
+          class="forgot-password"
+        >
+          Mot de passe oublié ?
+        </a>
+
+      </div>
+
+
+      <!-- =================================== -->
+      <!-- BOUTON CONNEXION -->
+      <!-- =================================== -->
+
+      <!-- IMPORTANT :
+           PAS DE routerLink ICI -->
+
+  
+                 <button
+          type="submit"
+          class="btn-submit"
+          [disabled]="isLoading"
+        >
+          <span *ngIf="!isLoading">
+            Se connecter
+          </span>
+
+          <span *ngIf="isLoading">
+            Connexion en cours...
+          </span>
+        </button>
+
+
+    </form>
+
+
+    <!-- ===================================== -->
+    <!-- CONNEXION SOCIALE -->
+    <!-- ===================================== -->
+
+    <div class="social-login">
+
+      <button
+        type="button"
+        class="btn-social"
+      >
+
+        Se connecter avec Google
+
+        <span class="google-icon">
+          G
+        </span>
+
+      </button>
+
+
+      <button
+        type="button"
+        class="btn-social"
+      >
+
+        Se connecter avec LinkedIn
+
+        <span class="linkedin-icon">
+          in
+        </span>
+
+      </button>
 
     </div>
+
+
+    <!-- ===================================== -->
+    <!-- INSCRIPTION -->
+    <!-- ===================================== -->
+
+    <p class="signup-link">
+
+      Pas encore de compte ?
+
+      <a
+        routerLink="/register"
+        class="signup-link-green"
+      >
+        S'inscrire
+      </a>
+
+    </p>
+
   </div>
+
 </div>

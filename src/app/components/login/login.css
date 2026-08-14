@@ -1,217 +1,793 @@
-/* @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'); */
+/* =========================================================
+   POLICE
+   ========================================================= */
 
-* { font-family: 'Inter', sans-serif; }
+/* Tu peux décommenter cette ligne si Internet est disponible */
+/*
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+*/
+
+* {
+  font-family: 'Inter', Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   PAGE DE CONNEXION
+   ========================================================= */
 
 .login-page {
-  background: #ffffff;
+  width: 100%;
   min-height: 100vh;
+
+  background: #ffffff;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
+  padding: 30px;
 }
 
+
+/* =========================================================
+   CONTENEUR PRINCIPAL
+   ========================================================= */
+
 .login-container {
-  display: flex;
   width: 100%;
   max-width: 1200px;
   min-height: 650px;
-  background: #fff;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+
+  display: flex;
+
+  background: #ffffff;
+
   border-radius: 20px;
+
   overflow: hidden;
+
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.06);
 }
 
-/* --- Colonne Gauche (Image) --- */
+
+/* =========================================================
+   COLONNE GAUCHE — IMAGE
+   ========================================================= */
+
 .login-image {
   flex: 1;
-  background: #f9f9f9;
+
+  min-height: 650px;
+
+  background: #f5f7f6;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem;
+
+  padding: 25px;
 }
+
 
 .login-image img {
   width: 100%;
   height: 100%;
+
+  min-height: 600px;
+
   object-fit: cover;
-  border-radius: 12px;
-  content: url('../../assets/connexion.png');
+
+  display: block;
+
+  border-radius: 14px;
 }
 
-/* --- Colonne Droite (Formulaire) --- */
+
+/* =========================================================
+   COLONNE DROITE — FORMULAIRE
+   ========================================================= */
+
 .login-form {
   flex: 1;
-  padding: 3rem 4rem;
+
+  padding: 50px 65px;
+
   display: flex;
   flex-direction: column;
   justify-content: center;
+
+  background: #ffffff;
 }
 
-/* Logo */
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
 .login-logo {
   font-size: 1.8rem;
+
   font-weight: 700;
-  margin-bottom: 1.5rem;
+
+  margin-bottom: 25px;
+
+  text-align: left;
 }
-.logo-blue { color: #0A1E42; }
-.logo-green { color: #2EBD6B; }
+
+
+.logo-blue {
+  color: #0A1E42;
+}
+
+
+.logo-green {
+  color: #2EBD6B;
+}
+
+
+/* =========================================================
+   TITRE
+   ========================================================= */
 
 .form-title {
   font-size: 2rem;
+
   font-weight: 700;
+
   color: #0A1E42;
+
   text-align: center;
-  margin-bottom: 0.5rem;
+
+  margin: 0 0 8px;
 }
+
 
 .form-subtitle {
   text-align: center;
-  color: #666;
-  margin-bottom: 2rem;
+
+  color: #666666;
+
+  font-size: 0.95rem;
+
+  line-height: 1.5;
+
+  margin: 0 0 30px;
 }
 
-/* Champs de formulaire */
-.form-group {
-  margin-bottom: 1.5rem;
+
+/* =========================================================
+   MESSAGES
+   ========================================================= */
+
+.alert {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 12px 15px;
+
+  margin-bottom: 20px;
+
+  border-radius: 8px;
+
+  font-size: 14px;
+
+  line-height: 1.4;
+
+  animation: alertAppear 0.25s ease;
 }
+
+
+/* Message de succès */
+
+.alert-success {
+  background: #e8f8ef;
+
+  border: 1px solid #b8e8ca;
+
+  color: #218c52;
+}
+
+
+/* Message d'erreur */
+
+.alert-error {
+  background: #fff0f0;
+
+  border: 1px solid #f2b8b8;
+
+  color: #c0392b;
+}
+
+
+/* Icône */
+
+.alert-icon {
+  width: 22px;
+  height: 22px;
+
+  min-width: 22px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  font-size: 13px;
+
+  font-weight: 700;
+}
+
+
+.alert-success .alert-icon {
+  background: #2EBD6B;
+
+  color: #ffffff;
+}
+
+
+.alert-error .alert-icon {
+  background: #c0392b;
+
+  color: #ffffff;
+}
+
+
+/* Animation */
+
+@keyframes alertAppear {
+
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+/* =========================================================
+   FORMULAIRE
+   ========================================================= */
+
+.form-group {
+  margin-bottom: 20px;
+}
+
 
 .form-group label {
   display: block;
+
   font-weight: 600;
+
   color: #0A1E42;
-  margin-bottom: 0.5rem;
-  font-size: 1.1rem;
+
+  margin-bottom: 8px;
+
+  font-size: 1rem;
 }
+
+
+/* =========================================================
+   CHAMPS
+   ========================================================= */
 
 .form-control {
   width: 100%;
-  padding: 0.8rem 1rem;
+
+  padding: 13px 15px;
+
   background: #f3f4f6;
+
   border: 1px solid transparent;
+
   border-radius: 10px;
+
   font-size: 1rem;
-  transition: 0.3s;
+
+  color: #222222;
+
   outline: none;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.form-control:focus {
-  background: white;
-  border-color: #2EBD6B;
+
+.form-control::placeholder {
+  color: #999999;
 }
+
+
+.form-control:focus {
+  background: #ffffff;
+
+  border-color: #2EBD6B;
+
+  box-shadow:
+    0 0 0 3px rgba(46, 189, 107, 0.10);
+}
+
+
+/* =========================================================
+   CHAMP ERREUR
+   ========================================================= */
+
+.form-control.ng-invalid.ng-touched {
+  border-color: #e57373;
+
+  background: #fffafa;
+}
+
+
+/* =========================================================
+   CHAMP VALIDE
+   ========================================================= */
+
+.form-control.ng-valid.ng-touched {
+  border-color: #8bd5a8;
+}
+
+
+/* =========================================================
+   ERREURS DES CHAMPS
+   ========================================================= */
+
+.field-error {
+  margin-top: 6px;
+
+  font-size: 12px;
+
+  color: #d9534f;
+
+  line-height: 1.4;
+}
+
+
+/* =========================================================
+   MOT DE PASSE
+   ========================================================= */
 
 .password-wrapper {
   position: relative;
+
+  width: 100%;
 }
+
+
+.password-wrapper .form-control {
+  padding-right: 50px;
+}
+
 
 .toggle-password {
   position: absolute;
+
   right: 12px;
+
   top: 50%;
+
   transform: translateY(-50%);
-  background: none;
+
+  width: 35px;
+  height: 35px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+
   border: none;
+
   cursor: pointer;
+
+  border-radius: 50%;
+
+  transition: background 0.2s ease;
 }
 
-/* Options */
+
+.toggle-password:hover {
+  background: #f0f2f3;
+}
+
+
+.toggle-password svg {
+  width: 20px;
+  height: 20px;
+}
+
+
+/* =========================================================
+   OPTIONS
+   ========================================================= */
+
 .form-options {
   display: flex;
+
   justify-content: space-between;
+
   align-items: center;
-  margin-bottom: 2rem;
+
+  margin: 5px 0 25px;
+
   font-size: 0.9rem;
 }
 
+
 .remember-me {
   display: flex;
+
   align-items: center;
-  gap: 0.5rem;
+
+  gap: 8px;
+
   color: #0A1E42;
+
   cursor: pointer;
 }
+
+
+.remember-me input {
+  width: 15px;
+  height: 15px;
+
+  accent-color: #2EBD6B;
+
+  cursor: pointer;
+}
+
 
 .forgot-password {
   color: #2EBD6B;
+
   text-decoration: none;
+
+  font-weight: 500;
+
+  transition: color 0.2s ease;
 }
+
+
+.forgot-password:hover {
+  color: #1a9c54;
+
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   BOUTON CONNEXION
+   ========================================================= */
 
 .btn-submit {
   width: 100%;
+
   background: #2EBD6B;
-  color: white;
+
+  color: #ffffff;
+
   border: none;
-  padding: 0.9rem;
+
+  padding: 14px;
+
   border-radius: 30px;
+
   font-weight: 600;
-  font-size: 1.1rem;
+
+  font-size: 1rem;
+
   cursor: pointer;
-  transition: 0.3s;
+
+  transition:
+    background 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
 }
 
-.btn-submit:hover {
+
+.btn-submit:hover:not(:disabled) {
   background: #1a9c54;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 5px 15px rgba(46, 189, 107, 0.25);
 }
 
-/* Boutons sociaux */
+
+.btn-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+
+/* Bouton désactivé */
+
+.btn-submit:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+  box-shadow: none;
+}
+
+
+/* =========================================================
+   CONNEXION SOCIALE
+   ========================================================= */
+
 .social-login {
   display: flex;
+
   flex-direction: column;
-  gap: 0.8rem;
-  margin-top: 1.5rem;
+
+  gap: 10px;
+
+  margin-top: 22px;
 }
+
 
 .btn-social {
   width: 100%;
-  background: white;
+
+  background: #ffffff;
+
   border: 1px solid #e0e0e0;
+
   border-radius: 30px;
-  padding: 0.7rem;
+
+  padding: 11px;
+
   font-weight: 500;
+
   color: #0A1E42;
+
   cursor: pointer;
+
   display: flex;
+
   align-items: center;
+
   justify-content: center;
-  gap: 0.5rem;
-  transition: 0.3s;
+
+  gap: 8px;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.2s ease;
 }
+
 
 .btn-social:hover {
   background: #f9f9f9;
+
   border-color: #2EBD6B;
+
+  transform: translateY(-1px);
 }
 
-.google-icon { font-weight: 700; color: #EA4335; }
-.linkedin-icon { font-weight: 700; color: #0077B5; }
+
+/* Google */
+
+.google-icon {
+  font-weight: 700;
+
+  color: #EA4335;
+
+  font-size: 17px;
+}
+
+
+/* LinkedIn */
+
+.linkedin-icon {
+  font-weight: 700;
+
+  color: #0077B5;
+
+  font-size: 17px;
+}
+
+
+/* =========================================================
+   INSCRIPTION
+   ========================================================= */
 
 .signup-link {
   text-align: center;
-  margin-top: 2rem;
+
+  margin-top: 25px;
+
+  margin-bottom: 0;
+
   color: #0A1E42;
+
+  font-size: 0.9rem;
 }
+
 
 .signup-link-green {
   color: #2EBD6B;
+
   text-decoration: none;
+
   font-weight: 600;
 }
 
-/* --- Responsive --- */
-@media (max-width: 768px) {
-  .login-container {
-    flex-direction: column;
-    max-width: 400px;
-    border-radius: 0;
+
+.signup-link-green:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLETTE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .login-page {
+    padding: 20px;
   }
+
+
+  .login-container {
+    max-width: 750px;
+  }
+
+
   .login-image {
+    padding: 18px;
+  }
+
+
+  .login-form {
+    padding: 40px;
+  }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  .login-page {
+    min-height: 100vh;
+
+    padding: 0;
+
+    align-items: flex-start;
+  }
+
+
+  .login-container {
+    width: 100%;
+
+    min-height: 100vh;
+
+    flex-direction: column;
+
+    border-radius: 0;
+
+    box-shadow: none;
+  }
+
+
+  /* Image */
+
+  .login-image {
+    width: 100%;
+
     height: 200px;
+
+    min-height: 200px;
+
     padding: 0;
   }
+
+
   .login-image img {
+    width: 100%;
+
+    height: 200px;
+
+    min-height: 200px;
+
     border-radius: 0;
+
+    object-fit: cover;
   }
+
+
+  /* Formulaire */
+
   .login-form {
-    padding: 2rem;
+    width: 100%;
+
+    padding: 30px 25px;
   }
+
+
+  .login-logo {
+    text-align: center;
+
+    margin-bottom: 20px;
+  }
+
+
+  .form-title {
+    font-size: 1.7rem;
+  }
+
+
+  .form-subtitle {
+    font-size: 0.9rem;
+
+    margin-bottom: 25px;
+  }
+
+
+  .form-options {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 12px;
+  }
+
+
+  .forgot-password {
+    align-self: flex-end;
+  }
+
+}
+
+
+/* =========================================================
+   TRÈS PETITS ÉCRANS
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+  .login-form {
+    padding: 25px 18px;
+  }
+
+
+  .form-title {
+    font-size: 1.5rem;
+  }
+
+
+  .form-subtitle {
+    font-size: 0.85rem;
+  }
+
+
+  .btn-submit {
+    padding: 12px;
+  }
+
 }

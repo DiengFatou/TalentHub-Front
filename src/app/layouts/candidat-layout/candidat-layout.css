@@ -1,0 +1,618 @@
+/* ==========================================================
+   VARIABLES
+========================================================== */
+
+:host {
+  --bg-main: #f4f6f9;
+  --bg-sidebar: #0b1727;
+  --sidebar-hover: #162438;
+  --sidebar-active: #1d4ed8;
+
+  --primary-blue: #2563eb;
+  --primary-blue-hover: #1d4ed8;
+
+  --primary-green: #16a34a;
+
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+
+  --white: #ffffff;
+
+  --border-color: #e2e8f0;
+
+  --danger: #ef4444;
+
+  --sidebar-width: 260px;
+}
+
+
+/* ==========================================================
+   RESET
+========================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* ==========================================================
+   CONTENEUR PRINCIPAL
+========================================================== */
+
+.candidate-layout {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  background: var(--bg-main);
+  color: var(--text-dark);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+/* ==========================================================
+   SIDEBAR
+========================================================== */
+
+.dashboard-sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  height: 100vh;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  background: var(--bg-sidebar);
+  color: var(--white);
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 22px 14px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  z-index: 1000;
+}
+
+
+/* ==========================================================
+   LOGO
+========================================================== */
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 24px;
+  font-weight: 800;
+
+  padding: 8px 10px 24px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  letter-spacing: -0.5px;
+}
+
+.logo-blue {
+  color: #3b82f6;
+}
+
+.logo-green {
+  color: #22c55e;
+}
+
+
+/* ==========================================================
+   PROFIL RAPIDE
+========================================================== */
+
+.sidebar-profile {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 20px 10px;
+
+  margin-bottom: 8px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+
+/* Avatar */
+
+.sidebar-avatar {
+  width: 44px;
+  height: 44px;
+
+  min-width: 44px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #16a34a
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  color: white;
+
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.sidebar-avatar img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+
+/* Informations utilisateur */
+
+.sidebar-user {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.sidebar-user strong {
+  font-size: 14px;
+  font-weight: 600;
+
+  color: var(--white);
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-user span {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+
+/* ==========================================================
+   NAVIGATION
+========================================================== */
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  flex: 1;
+
+  padding-top: 10px;
+}
+
+
+/* Titre des sections */
+
+.nav-title {
+  display: block;
+
+  padding: 14px 12px 7px;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  color: #64748b;
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+}
+
+.second-title {
+  margin-top: 12px;
+}
+
+
+/* ==========================================================
+   ELEMENT NAVIGATION
+========================================================== */
+
+.nav-item {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  position: relative;
+
+  padding: 11px 12px;
+
+  border-radius: 8px;
+
+  color: var(--text-light);
+
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+/* Icônes */
+
+.nav-icon {
+  width: 22px;
+  min-width: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 16px;
+}
+
+
+/* Hover */
+
+.nav-item:hover {
+  background-color: var(--sidebar-hover);
+  color: var(--white);
+
+  transform: translateX(2px);
+}
+
+
+/* Active */
+
+.nav-item.active {
+  background: linear-gradient(
+    90deg,
+    var(--sidebar-active),
+    #2563eb
+  );
+
+  color: var(--white);
+
+  box-shadow:
+    0 4px 10px rgba(37, 99, 235, 0.25);
+}
+
+
+/* Petite barre gauche sur l'élément actif */
+
+.nav-item.active::before {
+  content: '';
+
+  position: absolute;
+
+  left: -14px;
+
+  top: 8px;
+  bottom: 8px;
+
+  width: 3px;
+
+  background: #60a5fa;
+
+  border-radius: 0 4px 4px 0;
+}
+
+
+/* ==========================================================
+   BADGE
+========================================================== */
+
+.nav-badge {
+  margin-left: auto;
+
+  min-width: 22px;
+  height: 22px;
+
+  padding: 0 6px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 20px;
+
+  background: #ef4444;
+
+  color: white;
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+
+/* ==========================================================
+   BAS SIDEBAR
+========================================================== */
+
+.sidebar-bottom {
+  margin-top: auto;
+
+  padding-top: 15px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+
+/* ==========================================================
+   BOUTON DECONNEXION
+========================================================== */
+
+.logout-button {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 11px 12px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: #f87171;
+
+  font-family: inherit;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.logout-button:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+
+  color: #ef4444;
+}
+
+
+/* ==========================================================
+   CONTENU PRINCIPAL
+========================================================== */
+
+.content {
+  margin-left: var(--sidebar-width);
+
+  width: calc(100% - var(--sidebar-width));
+
+  min-height: 100vh;
+
+  padding: 30px;
+
+  background: var(--bg-main);
+}
+
+
+/* ==========================================================
+   ROUTER OUTLET
+========================================================== */
+
+.content > router-outlet {
+  display: none;
+}
+
+
+/*
+   Le composant chargé dans router-outlet
+   occupera naturellement l'espace disponible.
+*/
+
+
+/* ==========================================================
+   SCROLLBAR SIDEBAR
+========================================================== */
+
+.dashboard-sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.dashboard-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dashboard-sidebar::-webkit-scrollbar-thumb {
+  background: #334155;
+
+  border-radius: 10px;
+}
+
+.dashboard-sidebar::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+
+/* ==========================================================
+   RESPONSIVE TABLETTE
+========================================================== */
+
+@media (max-width: 900px) {
+
+  :root {
+    --sidebar-width: 230px;
+  }
+
+  .dashboard-sidebar {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+  }
+
+  .content {
+    margin-left: var(--sidebar-width);
+
+    width: calc(100% - var(--sidebar-width));
+
+    padding: 20px;
+  }
+
+  .sidebar-user strong {
+    max-width: 130px;
+  }
+
+}
+
+
+/* ==========================================================
+   RESPONSIVE MOBILE
+========================================================== */
+
+@media (max-width: 700px) {
+
+  .dashboard-sidebar {
+    width: 70px;
+    min-width: 70px;
+
+    padding: 15px 8px;
+  }
+
+  .content {
+    margin-left: 70px;
+
+    width: calc(100% - 70px);
+
+    padding: 15px;
+  }
+
+
+  /* Logo */
+
+  .sidebar-logo {
+    font-size: 0;
+
+    padding: 8px 0 20px;
+  }
+
+  .sidebar-logo::before {
+    content: 'T';
+
+    font-size: 22px;
+
+    font-weight: 800;
+
+    color: #3b82f6;
+  }
+
+
+  /* Profil */
+
+  .sidebar-profile {
+    justify-content: center;
+
+    padding: 15px 0;
+  }
+
+  .sidebar-user {
+    display: none;
+  }
+
+
+  /* Navigation */
+
+  .nav-title {
+    display: none;
+  }
+
+  .nav-item {
+    justify-content: center;
+
+    padding: 12px 8px;
+  }
+
+  .nav-item span:not(.nav-icon):not(.nav-badge) {
+    display: none;
+  }
+
+  .nav-icon {
+    margin: 0;
+  }
+
+
+  /* Badge */
+
+  .nav-badge {
+    position: absolute;
+
+    top: 3px;
+    right: 2px;
+
+    min-width: 17px;
+    height: 17px;
+
+    font-size: 9px;
+  }
+
+
+  /* Déconnexion */
+
+  .logout-button {
+    justify-content: center;
+
+    padding: 12px 8px;
+  }
+
+  .logout-button span:not(.nav-icon) {
+    display: none;
+  }
+
+}
+
+
+/* ==========================================================
+   TRÈS PETITS ÉCRANS
+========================================================== */
+
+@media (max-width: 480px) {
+
+  .dashboard-sidebar {
+    width: 60px;
+    min-width: 60px;
+  }
+
+  .content {
+    margin-left: 60px;
+
+    width: calc(100% - 60px);
+
+    padding: 12px;
+  }
+
+  .nav-icon {
+    font-size: 15px;
+  }
+
+}

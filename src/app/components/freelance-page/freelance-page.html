@@ -1,140 +1,325 @@
-<!-- SECTION HERO -->
+<!-- ============================================================
+     HERO
+============================================================ -->
+
 <section class="hero-section">
-  <div class="container hero-grid">
-    <!-- Colonne Gauche -->
+
+  <div class="hero-grid">
+
+    <!-- TEXTE -->
+
     <div class="hero-text">
-      <h1>Travaillez en toute liberté</h1>
-      <p>Accédez à des missions de haut niveau et gérez votre activité de manière indépendante et sécurisée.</p>
-      <button class="btn-hero">Inscrivez-vous Maintenant</button>
+
+      <span class="hero-badge">
+        TALENTS INDÉPENDANTS
+      </span>
+
+      <h1>
+        Trouvez les meilleurs
+        <span>freelances</span>
+      </h1>
+
+      <p>
+        Développeurs, designers,
+        experts DevOps, data analysts,
+        consultants et spécialistes
+        disponibles pour vos projets.
+      </p>
+
+      <button
+        type="button"
+        class="btn-hero"
+        /* (click)="scrollToTalents()" */
+      >
+
+        Explorer les talents
+
+        <span>→</span>
+
+      </button>
+
     </div>
-    <!-- Colonne Droite -->
+
+
+    <!-- IMAGE -->
+
     <div class="hero-image">
-      <img src="assets/freelance-hero.png" alt="Freelance au travail">
+
+      <img
+        src="assets/slide3.png"
+        alt="Freelances professionnels"
+      >
+
     </div>
+
   </div>
+
 </section>
 
-<!-- SECTION AVANTAGES (Icônes SVG) -->
-<section class="features-section">
-  <div class="container features-grid">
-    
-    <!-- Carte 1 : Paiement Garanti -->
-    <div class="feature-card">
-      <div class="feature-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2EBD6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"></circle>
-          <polyline points="12 6 12 12 16 14"></polyline>
-        </svg>
-      </div>
-      <h3>Paiement Garanti</h3>
-      <p>Les fonds de vos missions sont sécurisés dès le démarrage du projet.</p>
-    </div>
 
-    <!-- Carte 2 : Missions Qualifiées -->
-    <div class="feature-card">
-      <div class="feature-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2EBD6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-          <polyline points="2 16 12 21 22 16"></polyline>
-          <line x1="2" y1="12" x2="22" y2="12"></line>
-        </svg>
-      </div>
-      <h3>Missions Qualifiées</h3>
-      <p>Fin le sourcing fastidieux. Les entreprises viennent directement vers vous.</p>
-    </div>
 
-    <!-- Carte 3 : Zéro Commission Cachée -->
-    <div class="feature-card">
-      <div class="feature-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2EBD6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 3v18h18"></path>
-          <path d="M18 17V9"></path>
-          <path d="M13 17V5"></path>
-          <path d="M8 17V11"></path>
-        </svg>
-      </div>
-      <h3>Zéro Commission Cachée</h3>
-      <p>Des grilles de tarifs transparentes pour que vous touchiez ce que vous valez.</p>
+<!-- ============================================================
+     TALENTS
+============================================================ -->
+
+<section
+  #talents
+  id="talents"
+  class="partners-section"
+>
+
+
+  <!-- ==========================================================
+       TITRE
+  =========================================================== -->
+
+  <div class="section-heading">
+
+    <div>
+
+      <span class="section-label">
+        NOS TALENTS
+      </span>
+
+      <h2>
+        Talents Freelances Disponibles
+      </h2>
+
+      <p>
+        Découvrez les professionnels disponibles
+        sur notre plateforme.
+      </p>
+
     </div>
 
   </div>
-</section>
 
-<!-- SECTION ENTREPRISES PARTENAIRES -->
-<section class="partners-section">
-  <div class="container">
-    <h2 class="section-title">Nos Entreprises Collaboratrices (Besoins Freelance réguliers)</h2>
-    
-    <div class="partners-grid">
-      
-      <!-- Carte 1 : Jumia Group -->
-      <div class="partner-card">
-        <div class="partner-header">
-          <h3>Jumia Group</h3>
-          <span class="tag">E-commerce</span>
-        </div>
-        <p class="partner-location">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-            <circle cx="12" cy="10" r="3"></circle>
-          </svg>
-          Lagos, Nigeria (Panafricain)
-        </p>
-        <p class="partner-desc">Le leader de l'e-commerce en Afrique. Jumia externalise fréquemment des missions de rédaction web, de marketing digital, de gestion de campagnes d'acquisition et d'optimisation SEO à des freelances.</p>
-        <button class="btn-partner">Déposer une candidature spontanée</button>
-      </div>
 
-      <!-- Carte 2 : Safaricom -->
-      <div class="partner-card">
-        <div class="partner-header">
-          <h3>Safaricom</h3>
-          <span class="tag">Télécoms & Fintech</span>
-        </div>
-        <p class="partner-location">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-            <circle cx="12" cy="10" r="3"></circle>
-          </svg>
-          Nairobi, Kenya
-        </p>
-        <p class="partner-desc">Créateur de la célèbre solution M-Pesa. Safaricom recherche des experts indépendants pour des projets pointus : intégration d'API financières, audits de cybersécurité ou modélisation de données (Data Science).</p>
-        <button class="btn-partner">Déposer une candidature spontanée</button>
-      </div>
 
-      <!-- Carte 3 : Yassir -->
-      <div class="partner-card">
-        <div class="partner-header">
-          <h3>Yassir</h3>
-          <span class="tag">Super-App / Transport</span>
-        </div>
-        <p class="partner-location">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-            <circle cx="12" cy="10" r="3"></circle>
-          </svg>
-          Alger, Algérie (Afrique du Nord / Europe)
-        </p>
-        <p class="partner-desc">Une marketplace de services à la demande (VTC, livraisons, paiements). En forte croissance, l'entreprise collabore avec des UX/UI designers, des développeurs mobiles (Flutter/React Native) et des Growth Hackers en freelance.</p>
-        <button class="btn-partner">Déposer une candidature spontanée</button>
-      </div>
+  <!-- ==========================================================
+       CHARGEMENT
+  =========================================================== -->
 
-      <!-- Carte 4 : Wave Mobile Money -->
-      <div class="partner-card">
-        <div class="partner-header">
-          <h3>Wave Mobile Money</h3>
-          <span class="tag">Fintech</span>
-        </div>
-        <p class="partner-location">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-            <circle cx="12" cy="10" r="3"></circle>
-          </svg>
-          Dakar, Sénégal (Distanciel)
-        </p>
-        <p class="partner-desc">Leader de l'inclusion financière avec un service de mobile money simple, rapide et radicalement abordable.</p>
-        <button class="btn-partner">Déposer une candidature spontanée</button>
-      </div>
+  <div
+    *ngIf="loading"
+    class="loading-container"
+  >
+
+    <div class="spinner"></div>
+
+    <p>
+      Chargement des talents...
+    </p>
+
+  </div>
+
+
+
+  <!-- ==========================================================
+       ERREUR
+  =========================================================== -->
+
+  <div
+    *ngIf="
+      !loading &&
+      errorMessage
+    "
+    class="error-container"
+  >
+
+    <div class="error-icon">
+      !
+    </div>
+
+    <h3>
+      Une erreur est survenue
+    </h3>
+
+    <p>
+      {{ errorMessage }}
+    </p>
+
+    <button
+      type="button"
+      class="retry-btn"
+      (click)="loadFreelances()"
+    >
+
+      Réessayer
+
+    </button>
+
+  </div>
+
+
+
+  <!-- ==========================================================
+       AUCUN FREELANCE
+  =========================================================== -->
+
+  <div
+    *ngIf="
+      !loading &&
+      !errorMessage &&
+      freelances.length === 0
+    "
+    class="empty-container"
+  >
+
+    <div class="empty-icon">
+      👤
+    </div>
+
+    <h3>
+      Aucun freelance disponible
+    </h3>
+
+    <p>
+      Aucun freelance actif n'est actuellement
+      disponible sur la plateforme.
+    </p>
+
+  </div>
+
+
+
+  <!-- ==========================================================
+       LISTE DES FREELANCES
+  =========================================================== -->
+<div
+  *ngIf="
+    !loading &&
+    !errorMessage &&
+    freelances.length > 0
+  "
+  class="partners-grid"
+>
+
+  <div
+    *ngFor="
+      let freelance of freelances;
+      trackBy: trackByFreelance
+    "
+    class="partner-card"
+  >
+
+    <!-- PHOTO -->
+
+    <div class="freelance-photo">
+
+      <img
+        [src]="getPhoto(freelance)"
+        [alt]="freelance.nom_complet"
+      >
+
+      <span
+        class="availability"
+        [class.unavailable]="
+          !freelance.disponibilite
+        "
+      >
+
+        <span class="status-dot"></span>
+
+        {{
+          freelance.disponibilite
+            ? 'Disponible'
+            : 'Indisponible'
+        }}
+
+      </span>
 
     </div>
+
+
+    <!-- CONTENU -->
+
+    <div class="partner-content">
+
+      <h3>
+        {{ freelance.nom_complet }}
+      </h3>
+
+
+      <div class="specialite">
+
+        <span class="specialite-icon">
+          ◆
+        </span>
+
+        {{ getSpecialite(freelance) }}
+
+      </div>
+
+
+      <div class="infos">
+
+        <div class="info-item">
+
+          <span class="info-label">
+            Expérience
+          </span>
+
+          <strong>
+
+            {{ freelance.anneesExperience }}
+
+            {{
+              freelance.anneesExperience > 1
+                ? 'ans'
+                : 'an'
+            }}
+
+          </strong>
+
+        </div>
+
+
+        <div
+          class="info-item"
+          *ngIf="
+            freelance.tarifHoraire !== null
+          "
+        >
+
+          <span class="info-label">
+            Tarif horaire
+          </span>
+
+          <strong>
+
+            {{ freelance.tarifHoraire | number }}
+
+            {{ freelance.deviseTarif }}/h
+
+          </strong>
+
+        </div>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="btn-partner"
+        [routerLink]="[
+          '/freelances',
+          freelance.id
+        ]"
+      >
+
+        Voir le profil
+
+        <span>
+          →
+        </span>
+
+      </button>
+
+    </div>
+
   </div>
+
+</div>
+
 </section>

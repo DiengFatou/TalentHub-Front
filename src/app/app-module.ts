@@ -22,8 +22,8 @@ import { AppRoutingModule } from './app-routing.module';
 
 // Composants
 import { AppComponent } from './app';
-import { HeaderComponent } from './components/header/header';
-import { FooterComponent } from './components/footer/footer';
+import { HeaderComponent } from './header/header';
+import { FooterComponent } from './footer/footer';
 import { HomeComponent } from './components/home/home';
 import { LoginComponent } from './components/login/login';
 import { OffresPageComponent } from './components/offres-page/offres-page';
@@ -36,8 +36,23 @@ import { SuccessModalComponent } from './success-modal/success-modal';
 import { DetailOffreComponent } from './components/detail-offre/detail-offre';
 import { RegisterComponent } from './components/register/register';
 import { SuccessInscriptionModalComponent } from './components/success-inscription-modal/success-inscription-modal';
+
 // Interceptors
 import { AuthInterceptor } from './auth/auth-interceptor';
+import { ConnexionRequiredModalComponent } from './components/connexion-required-modal/connexion-required-modal';
+import { Dashboard } from './components/dashboard/dashboard';
+import { CandidatDashboardComponent } from './dashboard/candidat-dashboard/candidat-dashboard';
+import { PublicLayout } from './layouts/public-layout/public-layout';
+import { CandidatLayoutComponent } from './layouts/candidat-layout/candidat-layout';
+import { RecruteurLayout } from './layouts/recruteur-layout/recruteur-layout';
+import { FreelanceLayout } from './layouts/freelance-layout/freelance-layout';
+import { AdminLayout } from './layouts/admin-layout/admin-layout';
+// import { CandidatCandidaturesComponent } from './dashboard/candidat-candidatures/candidat-candidatures';
+import { MesCandidaturesComponent } from './dashboard/candidat/mes-candidatures/mes-candidatures';
+import { EntretiensCandidatComponent } from './dashboard/candidat/entretiens/entretiens';
+import { MessagesComponent } from './dashboard/candidat/messages/messages';
+import { NotificationsComponent } from './dashboard/candidat/notifications/notifications';
+import { ParametresComponent } from './dashboard/candidat/paramettres/paramettres';
 
 @NgModule({
   declarations: [
@@ -56,6 +71,19 @@ import { AuthInterceptor } from './auth/auth-interceptor';
     DetailOffreComponent,
     RegisterComponent,
     SuccessInscriptionModalComponent,
+    ConnexionRequiredModalComponent,
+    Dashboard,
+    CandidatDashboardComponent,
+    PublicLayout,
+    CandidatLayoutComponent,
+    RecruteurLayout,
+    FreelanceLayout,
+    AdminLayout,
+    MesCandidaturesComponent,
+    EntretiensCandidatComponent,
+    MessagesComponent,
+    NotificationsComponent,
+    ParametresComponent,
   ],
   imports: [
     BrowserModule,
