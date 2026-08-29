@@ -67,7 +67,7 @@ export interface Entretien {
 export class EntretienService {
 
   private apiUrl =
-    'http://127.0.0.1:8000/api/candidatures/entretiens/';
+    'http://127.0.0.1:8000/api/entretiens/';
 
 
   constructor(

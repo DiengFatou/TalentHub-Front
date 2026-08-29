@@ -16,46 +16,23 @@ import {
   environment
 } from '../../environments/environment';
 
-
 @Injectable({
   providedIn: 'root'
 })
 export class OffreService {
 
-  // =====================================================
-  // URL DE L'API
-  // =====================================================
-
   private apiUrl =
-    environment.apiUrl +
-    'offres/offres/';
-
-
-  // =====================================================
-  // CONSTRUCTEUR
-  // =====================================================
+    `${environment.apiUrl}offres/offres/`;
 
   constructor(
     private http: HttpClient
   ) {}
 
-
-  // =====================================================
-  // RÉCUPÉRER TOUTES LES OFFRES
-  // =====================================================
-
   getOffres(): Observable<Offre[]> {
-
     return this.http.get<Offre[]>(
       this.apiUrl
     );
-
   }
-
-
-  // =====================================================
-  // RÉCUPÉRER UNE OFFRE
-  // =====================================================
 
   getOffreById(
     id: number
@@ -64,7 +41,5 @@ export class OffreService {
     return this.http.get<Offre>(
       `${this.apiUrl}${id}/`
     );
-
   }
-
 }

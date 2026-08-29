@@ -142,7 +142,7 @@ export class CandidatureService {
 
   private apiUrl =
     environment.apiUrl +
-    'candidatures/candidatures/';
+    'candidatures/';
 
 
   constructor(
@@ -236,7 +236,7 @@ export class CandidatureService {
 
     const url =
       environment.apiUrl +
-      'candidatures/documents/';
+      'documents/';
 
     return this.http.get<DocumentCandidature[]>(
       `${url}?candidature=${candidatureId}`
@@ -253,7 +253,7 @@ export class CandidatureService {
 
     const url =
       environment.apiUrl +
-      'candidatures/entretiens/';
+      'entretiens/';
 
     return this.http.get<Entretien[]>(
       url
@@ -273,7 +273,7 @@ export class CandidatureService {
 
     const url =
       environment.apiUrl +
-      'candidatures/entretiens/';
+      'entretiens/';
 
     return this.http.patch<Entretien>(
       `${url}${id}/`,

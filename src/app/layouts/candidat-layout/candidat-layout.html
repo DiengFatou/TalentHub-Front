@@ -1,58 +1,69 @@
 <div class="candidate-layout">
 
-  <!-- Sidebar -->
-  <!-- ==========================================================
+
+  <!-- ========================================================
        SIDEBAR
-  =========================================================== -->
+  ========================================================= -->
 
   <aside class="dashboard-sidebar">
 
-    <!-- LOGO -->
 
-    <div class="sidebar-logo">
+    <!-- ======================================================
+         HEADER / LOGO
+    ======================================================= -->
 
-      <span class="logo-blue">
-        Talent
-      </span>
+    <div class="sidebar-header">
 
-      <span class="logo-green">
-        Hub
-      </span>
+      <div class="sidebar-logo">
+
+        <div class="brand-logo">
+          TH
+        </div>
+
+        <div class="brand-info">
+
+          <h2>
+            TalentHub
+          </h2>
+
+          <span>
+            Espace Candidat
+          </span>
+
+        </div>
+
+      </div>
 
     </div>
 
 
-    <!-- PROFIL RAPIDE -->
+    <!-- ======================================================
+         PROFIL RAPIDE
+    ======================================================= -->
 
-    <div
-      class="sidebar-profile"
-      *ngIf="dashboard as d"
-    >
+    <div class="sidebar-profile">
 
       <div class="sidebar-avatar">
 
         <img
-          *ngIf="d.profil.photoProfil"
-          [src]="d.profil.photoProfil"
+          *ngIf="photoProfil"
+          [src]="photoProfil"
           alt="Photo de profil"
         />
 
-        <span *ngIf="!d.profil.photoProfil">
-          {{
-            (
-              d.utilisateur.prenom ||
-              d.utilisateur.username
-            ).charAt(0).toUpperCase()
-          }}
+        <span *ngIf="!photoProfil">
+          {{ initialeUtilisateur }}
         </span>
+
+        <span class="profile-status"></span>
 
       </div>
 
 
-      <div class="sidebar-user">
+      <div class="sidebar-user-info">
 
         <strong>
-          {{ d.utilisateur.nom_complet }}
+          {{ nomComplet }}
         </strong>
 
         <span>
@@ -64,16 +75,23 @@
     </div>
 
 
-    <!-- NAVIGATION -->
+    <!-- ======================================================
+         NAVIGATION
+    ======================================================= -->
 
     <nav class="sidebar-nav">
+
+
+      <!-- ====================================================
+           PRINCIPAL
+      ===================================================== -->
 
       <span class="nav-title">
         PRINCIPAL
       </span>
 
 
-      <!-- DASHBOARD -->
+      <!-- TABLEAU DE BORD -->
 
       <a
         routerLink="/candidat/dashboard"
@@ -83,10 +101,10 @@
       >
 
         <span class="nav-icon">
-          🏠
+          <i class="fas fa-chart-line"></i>
         </span>
 
-        <span>
+        <span class="nav-text">
           Tableau de bord
         </span>
 
@@ -102,25 +120,18 @@
       >
 
         <span class="nav-icon">
-          📄
+          <i class="fas fa-file-alt"></i>
         </span>
 
-        <span>
+        <span class="nav-text">
           Mes candidatures
         </span>
 
         <span
           class="nav-badge"
-          *ngIf="
-            dashboard &&
-            dashboard.statistiques.total_candidatures > 0
-          "
+          *ngIf="totalCandidatures > 0"
         >
-
-          {{
-            dashboard.statistiques.total_candidatures
-          }}
-
+          {{ totalCandidatures }}
         </span>
 
       </a>
@@ -135,10 +146,10 @@
       >
 
         <span class="nav-icon">
-          📅
+          <i class="fas fa-calendar-check"></i>
         </span>
 
-        <span>
+        <span class="nav-text">
           Mes entretiens
         </span>
 
@@ -149,19 +160,24 @@
 
       <a
         routerLink="/offres"
+        routerLinkActive="active"
         class="nav-item"
       >
 
         <span class="nav-icon">
-          🔎
+          <i class="fas fa-search"></i>
         </span>
 
-        <span>
+        <span class="nav-text">
           Rechercher une offre
         </span>
 
       </a>
 
+
+      <!-- ====================================================
+           COMMUNICATION
+      ===================================================== -->
 
       <span class="nav-title second-title">
         COMMUNICATION
@@ -177,11 +193,18 @@
       >
 
         <span class="nav-icon">
-          💬
+          <i class="fas fa-comments"></i>
         </span>
 
-        <span>
+        <span class="nav-text">
           Messages
+        </span>
+
+        <span
+          class="nav-badge"
+          *ngIf="messagesNonLus > 0"
+        >
+          {{ messagesNonLus }}
         </span>
 
       </a>
@@ -196,15 +219,26 @@
       >
 
         <span class="nav-icon">
-          🔔
+          <i class="fas fa-bell"></i>
         </span>
 
-        <span>
+        <span class="nav-text">
           Notifications
+        </span>
+
+        <span
+          class="nav-badge"
+          *ngIf="notificationsNonLues > 0"
+        >
+          {{ notificationsNonLues }}
         </span>
 
       </a>
 
+
+      <!-- ====================================================
+           MON COMPTE
+      ===================================================== -->
 
       <span class="nav-title second-title">
         MON COMPTE
@@ -214,16 +248,16 @@
       <!-- PROFIL -->
 
       <a
-        routerLink="/profil"
+        routerLink="/candidat/profil"
         routerLinkActive="active"
         class="nav-item"
       >
 
         <span class="nav-icon">
-          👤
+          <i class="fas fa-user"></i>
         </span>
 
-        <span>
+        <span class="nav-text">
           Mon profil
         </span>
 
@@ -239,21 +273,87 @@
       >
 
         <span class="nav-icon">
-          ⚙️
+          <i class="fas fa-cog"></i>
         </span>
 
-        <span>
+        <span class="nav-text">
           Paramètres
         </span>
 
       </a>
 
+
     </nav>
 
 
-    <!-- BAS SIDEBAR -->
+    <!-- ======================================================
+         BAS DU SIDEBAR
+    ======================================================= -->
 
     <div class="sidebar-bottom">
+
+
+      <!-- ====================================================
+           PROGRESSION DU PROFIL
+      ===================================================== -->
+
+      <div class="profile-completion">
+
+
+        <div class="completion-header">
+
+          <div class="completion-title">
+
+            <i class="fas fa-user-check"></i>
+
+            <span>
+              Profil complété
+            </span>
+
+          </div>
+
+          <strong>
+            {{ profileCompletion }}%
+          </strong>
+
+        </div>
+
+
+        <div class="completion-track">
+
+          <div
+            class="completion-bar"
+            [style.width.%]="profileCompletion"
+          ></div>
+
+        </div>
+
+
+        <p
+          *ngIf="profileCompletion < 100"
+        >
+          Complétez votre profil pour augmenter
+          vos chances d'être recruté.
+        </p>
+
+
+        <p
+          class="completion-success"
+          *ngIf="profileCompletion === 100"
+        >
+
+          <i class="fas fa-check-circle"></i>
+
+          Profil complet
+
+        </p>
+
+      </div>
+
+
+      <!-- ====================================================
+           DÉCONNEXION
+      ===================================================== -->
 
       <button
         type="button"
@@ -262,7 +362,9 @@
       >
 
         <span class="nav-icon">
-          🚪
+
+          <i class="fas fa-sign-out-alt"></i>
+
         </span>
 
         <span>
@@ -271,16 +373,171 @@
 
       </button>
 
+
     </div>
 
   </aside>
 
 
-  <!-- Contenu -->
+  <!-- ========================================================
+       ZONE PRINCIPALE
+  ========================================================= -->
 
-  <main class="content">
+  <main class="main-area">
 
-    <router-outlet></router-outlet>
+
+    <!-- ======================================================
+         TOPBAR
+    ======================================================= -->
+
+    <header class="dashboard-topbar">
+
+
+      <!-- ====================================================
+           GAUCHE
+      ===================================================== -->
+
+      <div class="topbar-left">
+
+        <div class="mobile-brand">
+
+          <div class="brand-logo">
+            TH
+          </div>
+
+          <div class="brand-info">
+
+            <strong>
+              TalentHub
+            </strong>
+
+            <span>
+              Espace Candidat
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ====================================================
+           DROITE
+      ===================================================== -->
+
+      <div class="topbar-actions">
+
+
+        <!-- ==================================================
+             MODE SOMBRE
+        =================================================== -->
+
+        <button
+          type="button"
+          class="topbar-button theme-button"
+          (click)="toggleDarkMode()"
+          [title]="darkMode ? 'Activer le mode clair' : 'Activer le mode sombre'"
+          [attr.aria-label]="darkMode ? 'Mode clair' : 'Mode sombre'"
+        >
+
+          <i
+            *ngIf="!darkMode"
+            class="fas fa-moon"
+          ></i>
+
+          <i
+            *ngIf="darkMode"
+            class="fas fa-sun"
+          ></i>
+
+        </button>
+
+
+        <!-- ==================================================
+             NOTIFICATIONS
+        =================================================== -->
+
+        <button
+          type="button"
+          class="topbar-button notification-button"
+          routerLink="/candidat/notifications"
+          title="Notifications"
+          aria-label="Notifications"
+        >
+
+          <i class="fas fa-bell"></i>
+
+          <span
+            class="topbar-badge"
+            *ngIf="notificationsNonLues > 0"
+          >
+            {{ notificationsNonLues }}
+          </span>
+
+        </button>
+
+
+        <!-- ==================================================
+             PROFIL
+        =================================================== -->
+
+        <button
+          type="button"
+          class="topbar-user"
+          routerLink="/candidat/profil"
+        >
+
+          <div class="topbar-avatar">
+
+            <img
+              *ngIf="photoProfil"
+              [src]="photoProfil"
+              alt="Photo de profil"
+            />
+
+            <span *ngIf="!photoProfil">
+              {{ initialeUtilisateur }}
+            </span>
+
+          </div>
+
+
+          <div class="topbar-user-info">
+
+            <strong>
+              {{ nomComplet }}
+            </strong>
+
+            <span>
+              Candidat
+            </span>
+
+          </div>
+
+
+          <i
+            class="fas fa-chevron-down profile-arrow"
+          ></i>
+
+        </button>
+
+
+      </div>
+
+    </header>
+
+
+    <!-- ======================================================
+         CONTENU DES PAGES
+    ======================================================= -->
+
+    <section class="page-content">
+
+      <router-outlet></router-outlet>
+
+    </section>
+
 
   </main>
 

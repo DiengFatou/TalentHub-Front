@@ -23,100 +23,44 @@ export interface Entreprise {
 // COMPETENCE D'UNE OFFRE
 // ============================================================
 
-export interface NiveauCompetenceOffre {
+
+export interface CompetenceOffre {
   id: number;
-
   competence: number;
-
-  competenceNom?: string;
-
-  niveauRequis:
-    | 'debutant'
-    | 'intermediaire'
-    | 'avance'
-    | 'expert'
-    | string;
-
+  competenceNom: string;
+  niveauRequis: string;
   estObligatoire: boolean;
 }
 
-
-// ============================================================
-// OFFRE
-// ============================================================
-
 export interface Offre {
-
   id: number;
 
   titre: string;
-
   description: string;
 
-  typeOffre:
-    | 'CDI'
-    | 'CDD'
-    | 'stage'
-    | 'freelance'
-    | 'alternance'
-    | 'interim'
-    | string;
+  typeOffre: string;
+  localisation: string;
 
-  localisation?: string | null;
+  salaireMin?: number;
+  salaireMax?: number;
 
-  salaireMin?: number | string | null;
+  deviseSalaire: string;
 
-  salaireMax?: number | string | null;
+  datePublication: string;
+  dateLimite: string;
 
-  deviseSalaire?: string;
+  statut: string;
 
-  datePublication?: string;
-
-  dateLimite?: string;
-
-  statut?:
-    | 'brouillon'
-    | 'en_attente'
-    | 'publiee'
-    | 'suspendue'
-    | 'expiree'
-    | 'fermee'
-    | string;
-
-  // ==========================================================
-  // RELATIONS
-  // ==========================================================
-
-  /**
-   * ID de l'entreprise envoyé par Django.
-   *
-   * Exemple :
-   * "entreprise": 3
-   */
   entreprise: number;
 
-  /**
-   * Objet entreprise détaillé envoyé par
-   * entrepriseDetail dans OffreSerializer.
-   */
-  entrepriseDetail?: Entreprise | null;
+  entrepriseDetail: Entreprise;
 
-  /**
-   * ID du recruteur.
-   */
   recruteur: number;
 
-  /**
-   * Nom du recruteur calculé par Django.
-   */
-  recruteurNom?: string;
+  recruteurNom: string;
 
-  /**
-   * Compétences avec leur niveau requis.
-   */
-  competences?: NiveauCompetenceOffre[];
+  competences: CompetenceOffre[];
 
-  created_at?: string;
-
-  updated_at?: string;
+  created_at: string;
+  updated_at: string;
 }

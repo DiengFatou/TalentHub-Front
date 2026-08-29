@@ -106,163 +106,124 @@
 
 
 
+
 <!-- ============================= -->
-<!-- SECTION OFFRES -->
+<!-- LISTE DES OFFRES -->
 <!-- ============================= -->
 
-<section class="offres-section">
+<div
+  class="offres-grid"
+  *ngIf="!isLoading && !errorMessage && filteredOffres.length > 0"
+>
 
-  <div class="container">
-
-    <h2 class="section-title">
-      Offres disponibles
-    </h2>
-
-
-    <!-- Chargement -->
-    <div
-      class="loading"
-      *ngIf="isLoading"
-    >
-      Chargement des offres...
-    </div>
-
-
-    <!-- Erreur -->
-    <div
-      class="error-message"
-      *ngIf="!isLoading && errorMessage"
-    >
-      {{ errorMessage }}
-    </div>
-
-
-    <!-- Liste des offres -->
-    <div
-      class="offres-grid"
-      *ngIf="!isLoading && !errorMessage && filteredOffres.length > 0"
-    >
-
-    <div
-  class="offre-card"
-  *ngFor="let offre of filteredOffres">
-
-  <div class="offre-header">
-
-    <h3>
-      {{ offre.titre }}
-    </h3>
-
-    <span class="badge-type">
-      {{ offre.typeOffre }}
-    </span>
-
-  </div>
-
-  <p class="company">
-
-    🏢
-
-    {{ offre.entrepriseDetail?.nom }}
-
-  </p>
-
-  <p class="location">
-
-    📍
-
-    {{ offre.localisation }}
-
-  </p>
-
-  <p
-    class="salary"
-    *ngIf="offre.salaireMin"
+  <article
+    class="offre-card"
+    *ngFor="let offre of filteredOffres"
   >
 
-    💰
+    <!-- Header -->
 
-    {{ offre.salaireMin | number }}
+    <div class="offre-header">
 
-    -
+      <h3>
+        {{ offre.titre }}
+      </h3>
 
-    {{ offre.salaireMax | number }}
-
-    {{ offre.deviseSalaire }}
-
-  </p>
-
-  <p class="recruteur">
-
-    👤
-
-    {{ offre.recruteurNom }}
-
-  </p>
-
-  <p class="date">
-
-    Expire le
-
-    {{ offre.dateLimite | date:'dd/MM/yyyy' }}
-
-  </p>
-
-  <button
-    class="btn-offre"
-    [routerLink]="['/offres', offre.id]">
-    Voir les détails
-  </button>
-
-</div>
-    </div>
-
-
-    <!-- Aucun résultat -->
-    <p
-      *ngIf="
-        !isLoading &&
-        !errorMessage &&
-        filteredOffres.length === 0
-      "
-      class="no-results"
-    >
-      Aucune offre ne correspond à vos critères.
-    </p>
-
-
-    <!-- Pagination -->
-    <div
-      class="pagination"
-      *ngIf="totalPages > 1"
-    >
-
-      <button
-        class="page-btn"
-        type="button"
-        (click)="changePage(currentPage - 1)"
-        [disabled]="currentPage === 1"
+      <span
+        class="badge-type"
+        [ngClass]="offre.typeOffre.toLowerCase()"
       >
-        Précédent
-      </button>
-
-
-      <span class="page-info">
-        Page {{ currentPage }} sur {{ totalPages }}
+        {{ offre.typeOffre }}
       </span>
 
+    </div>
+
+    <!-- Entreprise -->
+
+    <div class="offre-meta">
+
+      <p>
+        <strong>Entreprise :</strong>
+        {{ offre.entrepriseDetail?.nom || 'Non renseignée' }}
+      </p>
+
+      <p>
+        <strong>Localisation :</strong>
+        {{ offre.localisation || 'Non renseignée' }}
+      </p>
+
+      <p>
+        <strong>Recruteur :</strong>
+        {{ offre.recruteurNom }}
+      </p>
+
+      <p>
+        <strong>Date limite :</strong>
+        {{ offre.dateLimite | date:'dd/MM/yyyy' }}
+      </p>
+
+    </div>
+
+    <!-- Description -->
+
+    <p class="description">
+
+      {{
+        offre.description.length > 180
+          ? (offre.description | slice:0:180) + '...'
+          : offre.description
+      }}
+
+    </p>
+
+    <!-- Salaire -->
+
+    <div
+      class="salary"
+      *ngIf="offre.salaireMin || offre.salaireMax"
+    >
+
+      <strong>Salaire :</strong>
+
+      {{ offre.salaireMin || 0 }}
+
+      -
+
+      {{ offre.salaireMax || 0 }}
+
+      {{ offre.deviseSalaire }}
+
+    </div>
+
+    <!-- Compétences -->
+
+    <div
+      class="competences"
+      *ngIf="offre.competences?.length"
+    >
+
+      <span
+        class="skill-badge"
+        *ngFor="let comp of offre.competences"
+      >
+        {{ comp.competenceNom }}
+      </span>
+
+    </div>
+
+    <!-- Actions -->
+
+    <div class="offre-actions">
 
       <button
-        class="page-btn"
-        type="button"
-        (click)="changePage(currentPage + 1)"
-        [disabled]="currentPage === totalPages"
+        class="btn-offre"
+        [routerLink]="['/offres', offre.id]"
       >
-        Suivant
+        Voir les détails
       </button>
 
     </div>
 
-  </div>
+  </article>
 
-</section>
+</div>

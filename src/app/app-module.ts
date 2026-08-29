@@ -1,3 +1,4 @@
+import { Notification } from './models/notification.model';
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -41,19 +42,45 @@ import { SuccessInscriptionModalComponent } from './components/success-inscripti
 import { AuthInterceptor } from './auth/auth-interceptor';
 import { ConnexionRequiredModalComponent } from './components/connexion-required-modal/connexion-required-modal';
 import { Dashboard } from './components/dashboard/dashboard';
-import { CandidatDashboardComponent } from './dashboard/candidat-dashboard/candidat-dashboard';
+import { CandidatDashboardComponent } from './dashboard/candidat/candidat-dashboard/candidat-dashboard';
 import { PublicLayout } from './layouts/public-layout/public-layout';
 import { CandidatLayoutComponent } from './layouts/candidat-layout/candidat-layout';
 import { RecruteurLayout } from './layouts/recruteur-layout/recruteur-layout';
-import { FreelanceLayout } from './layouts/freelance-layout/freelance-layout';
+import { FreelanceLayoutComponent } from './layouts/freelance-layout/freelance-layout';
 import { AdminLayout } from './layouts/admin-layout/admin-layout';
 // import { CandidatCandidaturesComponent } from './dashboard/candidat-candidatures/candidat-candidatures';
 import { MesCandidaturesComponent } from './dashboard/candidat/mes-candidatures/mes-candidatures';
 import { EntretiensCandidatComponent } from './dashboard/candidat/entretiens/entretiens';
 import { MessagesComponent } from './dashboard/candidat/messages/messages';
 import { NotificationsComponent } from './dashboard/candidat/notifications/notifications';
-import { ParametresComponent } from './dashboard/candidat/paramettres/paramettres';
-
+import { ParametresComponent } from './dashboard/candidat/parametres/parametres';
+import { FreelanceDashboardComponent } from './dashboard/freelance/freelance-dashboard/freelance-dashboard';
+import { Services } from './dashboard/freelance/services/services';
+import { MissionsComponent } from './dashboard/freelance/missions/missions';
+import { Candidatures } from './dashboard/freelance/candidatures/candidatures';
+// import { FMessagesComponent } from './dashboard/freelance/messages/messages';
+import { Revenus } from './dashboard/freelance/revenus/revenus';
+import { Notifications } from './dashboard/freelance/notifications/notifications';
+import { FreelanceParametresComponent } from './dashboard/freelance/parametres/parametres';
+import { FreelanceProfilComponent } from './dashboard/freelance/profil/profil';
+import { MissionDetailComponent } from './dashboard/freelance/mission-detail/mission-detail';
+import { AdminDashboard } from './dashboard/admin/admin-dashboard/admin-dashboard';
+import { AdminUtilisateurs } from './dashboard/admin/admin-utilisateurs/admin-utilisateurs';
+import { AdminEntreprises } from './dashboard/admin/admin-entreprises/admin-entreprises';
+import { AdminOffres } from './dashboard/admin/admin-offres/admin-offres';
+import { AdminCandidatures } from './dashboard/admin/admin-candidatures/admin-candidatures';
+import { AdminMissions } from './dashboard/admin/admin-missions/admin-missions';
+import { AdminStatistiques } from './dashboard/admin/admin-statistiques/admin-statistiques';
+import { AdminParametres } from './dashboard/admin/admin-parametres/admin-parametres';
+import { DashboardRecruteur } from './dashboard/recruteur/dashboard/dashboard';
+import { OffresRecruteur } from './dashboard/recruteur/offres/offres';
+import { CandidaturesRecruteur } from './dashboard/recruteur/candidatures-recruteur/candidatures-recruteur';
+import { EntretiensRecruteur } from './dashboard/recruteur/entretiens-recruteur/entretiens-recruteur';
+import { MessagesRecruteur } from './dashboard/recruteur/messages/messages';
+import { NotificationRecruteur } from './dashboard/recruteur/notifications/notifications';
+import { ParametresRecruteur } from './dashboard/recruteur/parametres/parametres';
+import { MissionsRecruteur } from './dashboard/recruteur/missions-recruteur/missions-recruteur';
+import { CandidaturesMissions } from './dashboard/recruteur/candidatures-missions/candidatures-missions';
 @NgModule({
   declarations: [
     AppComponent,
@@ -77,13 +104,39 @@ import { ParametresComponent } from './dashboard/candidat/paramettres/paramettre
     PublicLayout,
     CandidatLayoutComponent,
     RecruteurLayout,
-    FreelanceLayout,
+    FreelanceLayoutComponent,
     AdminLayout,
     MesCandidaturesComponent,
     EntretiensCandidatComponent,
     MessagesComponent,
     NotificationsComponent,
     ParametresComponent,
+    FreelanceDashboardComponent,
+    Services,
+    MissionsComponent,
+    Candidatures,
+    Revenus,
+    Notifications,
+    FreelanceParametresComponent,
+    FreelanceProfilComponent,
+    MissionDetailComponent,
+    AdminDashboard,
+    AdminUtilisateurs,
+    AdminEntreprises,
+    AdminOffres,
+    AdminCandidatures,
+    AdminMissions,
+    AdminStatistiques,
+    AdminParametres,
+    DashboardRecruteur,
+    OffresRecruteur,
+    CandidaturesRecruteur,
+    EntretiensRecruteur,
+    MessagesRecruteur,
+    NotificationRecruteur,
+    ParametresRecruteur,
+    MissionsRecruteur,
+    CandidaturesMissions,
   ],
   imports: [
     BrowserModule,

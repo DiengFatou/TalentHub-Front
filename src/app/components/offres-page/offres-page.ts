@@ -4,94 +4,56 @@ import {
   ChangeDetectorRef
 } from '@angular/core';
 
-import { OffreService } from '../../services/offre';
-import { Offre } from '../../models/offre.model';
+import {
+  OffreService
+} from '../../services/offre';
 
+import {
+  Offre
+} from '../../models/offre.model';
 
 @Component({
-  selector: 'app-offres-page',
+  selector: 'app-offres',
+  standalone: false,
   templateUrl: './offres-page.html',
-  styleUrls: ['./offres-page.css'],
-  standalone: false
+  styleUrls: ['./offres-page.css']
 })
 export class OffresPageComponent implements OnInit {
-
-  // =====================================================
-  // DONNÉES
-  // =====================================================
 
   offres: Offre[] = [];
 
   filteredOffres: Offre[] = [];
 
+  isLoading = false;
 
-  // =====================================================
-  // RECHERCHE
-  // =====================================================
+  errorMessage = '';
 
-  searchTerm: string = '';
+  searchTerm = '';
 
+  selectedType = 'Tous les contrats';
 
-  // =====================================================
-  // FILTRES
-  // =====================================================
+  selectedVille = 'Toutes les villes';
 
-  selectedType: string = 'Tous les contrats';
+  currentPage = 1;
 
-  selectedVille: string = 'Toutes les villes';
+  pageSize = 6;
 
-
-  // =====================================================
-  // PAGINATION
-  // =====================================================
-
-  currentPage: number = 1;
-
-  itemsPerPage: number = 6;
-
-  totalPages: number = 0;
-
-
-  // =====================================================
-  // ÉTATS
-  // =====================================================
-
-  isLoading: boolean = true;
-
-  errorMessage: string = '';
-
-
-  // =====================================================
-  // CONSTRUCTEUR
-  // =====================================================
+  totalPages = 1;
 
   constructor(
     private offreService: OffreService,
     private cdr: ChangeDetectorRef
   ) {}
 
-
-  // =====================================================
-  // INITIALISATION
-  // =====================================================
-
   ngOnInit(): void {
-
-    this.loadOffres();
-
+    this.chargerOffres();
   }
 
-
-  // =====================================================
-  // CHARGEMENT DES OFFRES
-  // =====================================================
-
-  loadOffres(): void {
+  chargerOffres(): void {
 
     this.isLoading = true;
 
     this.errorMessage = '';
-
 
     this.offreService
       .getOffres()
@@ -99,399 +61,112 @@ export class OffresPageComponent implements OnInit {
 
         next: (data: Offre[]) => {
 
-          console.log(
-            '================================='
-          );
+          console.log('Offres reçues :', data);
 
-          console.log(
-            'OFFRES REÇUES DEPUIS DJANGO'
-          );
+          this.offres = data;
 
-          console.log(
-            data
-          );
-
-          console.log(
-            '================================='
-          );
-
-
-          // -------------------------------------------------
-          // Vérification de la réponse
-          // -------------------------------------------------
-
-          if (Array.isArray(data)) {
-
-            this.offres = data;
-
-          } else {
-
-            this.offres = [];
-
-          }
-
-
-          console.log(
-            'Nombre total d’offres :',
-            this.offres.length
-          );
-
-
-          // -------------------------------------------------
-          // Première page
-          // -------------------------------------------------
+          this.filteredOffres = [...data];
 
           this.currentPage = 1;
 
-
-          // -------------------------------------------------
-          // Application des filtres
-          // -------------------------------------------------
-
-          this.applyFilters();
-
+          this.calculerPagination();
 
           this.isLoading = false;
 
-
+          // Force Angular à mettre à jour l'affichage
           this.cdr.detectChanges();
-
-
-          console.log(
-            'Offres affichées :',
-            this.filteredOffres
-          );
-
         },
 
-
-        error: (error) => {
+        error: (err) => {
 
           console.error(
             'Erreur lors du chargement des offres :',
-            error
+            err
           );
 
-
-          this.offres = [];
-
-          this.filteredOffres = [];
-
-          this.totalPages = 0;
+          this.errorMessage =
+            'Impossible de charger les offres.';
 
           this.isLoading = false;
 
-
-          this.errorMessage =
-            'Impossible de charger les offres. Veuillez réessayer.';
-
-
+          // Force également la mise à jour en cas d'erreur
           this.cdr.detectChanges();
-
         }
 
       });
-
   }
-
-
-  // =====================================================
-  // RECHERCHE
-  // =====================================================
 
   onSearch(event: Event): void {
 
-    const input =
+    const target =
       event.target as HTMLInputElement;
 
-
     this.searchTerm =
-      input.value
-        .trim()
-        .toLowerCase();
+      target.value;
 
-
-    this.currentPage = 1;
-
-
-    this.applyFilters();
-
+    this.appliquerFiltres();
   }
-
-
-  // =====================================================
-  // CHANGEMENT DES FILTRES
-  // =====================================================
 
   onFilterChange(): void {
 
-    this.currentPage = 1;
-
-    this.applyFilters();
-
+    this.appliquerFiltres();
   }
 
+  appliquerFiltres(): void {
 
-  // =====================================================
-  // FILTRAGE
-  // =====================================================
+    const search =
+      this.searchTerm
+        .trim()
+        .toLowerCase();
 
-  private applyFilters(): void {
+    this.filteredOffres =
+      this.offres.filter((offre: Offre) => {
 
-    const filtered =
-      this.offres.filter(
-        (offre: Offre) => {
+        const titre =
+          offre.titre?.toLowerCase() || '';
 
+        const description =
+          offre.description?.toLowerCase() || '';
 
-          // =================================================
-          // RECHERCHE
-          // =================================================
+        const matchSearch =
+          !search ||
+          titre.includes(search) ||
+          description.includes(search);
 
-          const titre =
-            (
-              offre.titre || ''
-            )
-              .toString()
-              .toLowerCase();
+        const matchType =
+          this.selectedType ===
+            'Tous les contrats' ||
+          offre.typeOffre ===
+            this.selectedType;
 
+        const matchVille =
+          this.selectedVille ===
+            'Toutes les villes' ||
+          offre.localisation ===
+            this.selectedVille;
 
-          const description =
-            (
-              offre.description || ''
-            )
-              .toString()
-              .toLowerCase();
+        return (
+          matchSearch &&
+          matchType &&
+          matchVille
+        );
+      });
 
+    this.currentPage = 1;
 
-          /*
-           * Avec ton backend Django,
-           * l'entreprise est directement dans :
-           *
-           * offre.entreprise
-           *
-           * et non :
-           *
-           * offre.entrepriseDetail
-           */
+    this.calculerPagination();
 
-          const entreprise =
-            (
-              offre.entrepriseDetail?.nom || ''
-            )
-              .toString()
-              .toLowerCase();
+    this.cdr.detectChanges();
+  }
 
-
-          const secteur =
-            (
-              offre.entrepriseDetail?.secteur || ''
-            )
-              .toString()
-              .toLowerCase();
-
-
-          const matchSearch =
-
-            this.searchTerm === '' ||
-
-            titre.includes(
-              this.searchTerm
-            ) ||
-
-            description.includes(
-              this.searchTerm
-            ) ||
-
-            entreprise.includes(
-              this.searchTerm
-            ) ||
-
-            secteur.includes(
-              this.searchTerm
-            );
-
-
-          // =================================================
-          // TYPE DE CONTRAT
-          // =================================================
-
-          const typeOffre =
-            (
-              offre.typeOffre || ''
-            )
-              .toString()
-              .toLowerCase();
-
-
-          const typeSelectionne =
-            this.selectedType
-              .toLowerCase();
-
-
-          const matchType =
-
-            this.selectedType ===
-              'Tous les contrats' ||
-
-            typeOffre ===
-              typeSelectionne;
-
-
-          // =================================================
-          // VILLE / LOCALISATION
-          // =================================================
-
-          /*
-           * Ton modèle Offre possède :
-           *
-           * localisation
-           *
-           * donc on utilise cette propriété.
-           */
-
-          const localisation =
-            (
-              offre.localisation || ''
-            )
-              .toString()
-              .toLowerCase()
-              .trim();
-
-
-          const adresseEntreprise =
-            (
-              offre.entrepriseDetail?.adresse || ''
-            )
-              .toString()
-              .toLowerCase()
-              .trim();
-
-
-          const villeSelectionnee =
-            this.selectedVille
-              .toLowerCase()
-              .trim();
-
-
-          const matchVille =
-
-            this.selectedVille ===
-              'Toutes les villes' ||
-
-            localisation.includes(
-              villeSelectionnee
-            ) ||
-
-            adresseEntreprise.includes(
-              villeSelectionnee
-            );
-
-
-          // =================================================
-          // RÉSULTAT
-          // =================================================
-
-          return (
-            matchSearch &&
-            matchType &&
-            matchVille
-          );
-
-        }
-      );
-
-
-    console.log(
-      '================================='
-    );
-
-    console.log(
-      'RÉSULTAT DU FILTRAGE'
-    );
-
-    console.log(
-      filtered
-    );
-
-    console.log(
-      '================================='
-    );
-
-
-    // =====================================================
-    // PAGINATION
-    // =====================================================
+  calculerPagination(): void {
 
     this.totalPages =
       Math.ceil(
-        filtered.length /
-        this.itemsPerPage
-      );
-
-
-    // -----------------------------------------------------
-    // Si aucune page
-    // -----------------------------------------------------
-
-    if (this.totalPages === 0) {
-
-      this.currentPage = 1;
-
-    }
-
-
-    // -----------------------------------------------------
-    // Empêcher une page invalide
-    // -----------------------------------------------------
-
-    if (
-      this.totalPages > 0 &&
-      this.currentPage > this.totalPages
-    ) {
-
-      this.currentPage =
-        this.totalPages;
-
-    }
-
-
-    // =====================================================
-    // DÉCOUPAGE DES OFFRES
-    // =====================================================
-
-    const start =
-      (
-        this.currentPage - 1
-      ) *
-      this.itemsPerPage;
-
-
-    const end =
-      start +
-      this.itemsPerPage;
-
-
-    this.filteredOffres =
-      filtered.slice(
-        start,
-        end
-      );
-
-
-    console.log(
-      'Offres affichées :',
-      this.filteredOffres
-    );
-
-
-    this.cdr.detectChanges();
-
+        this.filteredOffres.length /
+        this.pageSize
+      ) || 1;
   }
-
-
-  // =====================================================
-  // PAGINATION
-  // =====================================================
 
   changePage(page: number): void {
 
@@ -499,76 +174,34 @@ export class OffresPageComponent implements OnInit {
       page < 1 ||
       page > this.totalPages
     ) {
-
       return;
-
     }
-
 
     this.currentPage = page;
 
-    this.applyFilters();
-
+    this.cdr.detectChanges();
   }
 
+  get offresPage(): Offre[] {
 
-  // =====================================================
-  // PAGE SUIVANTE
-  // =====================================================
+    const start =
+      (this.currentPage - 1) *
+      this.pageSize;
 
-  nextPage(): void {
+    const end =
+      start + this.pageSize;
 
-    if (
-      this.currentPage <
-      this.totalPages
-    ) {
-
-      this.currentPage++;
-
-      this.applyFilters();
-
-    }
-
+    return this.filteredOffres.slice(
+      start,
+      end
+    );
   }
 
+  trackByOffre(
+    index: number,
+    offre: Offre
+  ): number {
 
-  // =====================================================
-  // PAGE PRÉCÉDENTE
-  // =====================================================
-
-  previousPage(): void {
-
-    if (
-      this.currentPage > 1
-    ) {
-
-      this.currentPage--;
-
-      this.applyFilters();
-
-    }
-
+    return offre.id;
   }
-
-
-  // =====================================================
-  // RÉINITIALISER LES FILTRES
-  // =====================================================
-
-  resetFilters(): void {
-
-    this.searchTerm = '';
-
-    this.selectedType =
-      'Tous les contrats';
-
-    this.selectedVille =
-      'Toutes les villes';
-
-    this.currentPage = 1;
-
-    this.applyFilters();
-
-  }
-
 }
